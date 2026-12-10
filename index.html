@@ -3,47 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AutoSkip — Android Background YouTube Ad Skipper</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <title>AutoSkip for Android — Background YouTube Ad Skipper</title>
   <style>
     :root {
-      --bg: #f7f6f2;
-      --surface: #ffffff;
-      --surface-muted: #efede7;
-      --border: #dcd9d0;
-      --border-strong: #c5c1b6;
-      --text: #161615;
-      --text-muted: #5c5b57;
-      --accent: #d92626;
-      --accent-hover: #b81d1d;
-      --accent-soft: #fdeaea;
-      --ok-bg: #e7f5ee;
-      --ok-text: #166534;
-      --warn-bg: #fef7e6;
-      --warn-border: #ead296;
-      --warn-text: #854d0e;
-      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-    }
-
-    [data-theme="dark"] {
-      --bg: #111214;
-      --surface: #181a1d;
-      --surface-muted: #212428;
-      --border: #2c3036;
-      --border-strong: #3e434c;
-      --text: #f2f2f0;
-      --text-muted: #9ca0a8;
-      --accent: #ef3b3b;
-      --accent-hover: #d92626;
-      --accent-soft: rgba(239, 59, 59, 0.14);
-      --ok-bg: rgba(34, 197, 94, 0.14);
-      --ok-text: #4ade80;
-      --warn-bg: rgba(234, 179, 8, 0.1);
-      --warn-border: rgba(234, 179, 8, 0.28);
-      --warn-text: #facc15;
+      --bg: #090a0d;
+      --bg-soft: #111318;
+      --bg-hover: #171a21;
+      --line: rgba(255, 255, 255, 0.08);
+      --line-strong: rgba(255, 255, 255, 0.15);
+      --text: #f4f4f6;
+      --muted: #989ca6;
+      --subtle: #686d78;
+      --red: #ff2626;
+      --red-hover: #e01b1b;
+      --red-tint: rgba(255, 38, 38, 0.12);
+      --green: #34d399;
+      --green-tint: rgba(52, 211, 153, 0.12);
+      --blue: #60a5fa;
+      --blue-tint: rgba(96, 165, 250, 0.09);
+      --amber: #fbbf24;
+      --amber-tint: rgba(251, 191, 36, 0.09);
     }
 
     * {
@@ -57,615 +36,560 @@
     }
 
     body {
-      font-family: var(--font-sans);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
       background-color: var(--bg);
+      background-image: radial-gradient(ellipse 75% 420px at 50% -80px, rgba(255, 38, 38, 0.13), transparent);
       color: var(--text);
-      line-height: 1.55;
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
-      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    .wrap {
-      max-width: 1020px;
+    .container {
+      max-width: 920px;
       margin: 0 auto;
-      padding: 0 20px;
+      padding: 0 22px;
     }
 
-    .topbar {
-      border-bottom: 1px solid var(--border);
-      background: var(--bg);
+    header {
       position: sticky;
       top: 0;
       z-index: 40;
+      background: rgba(9, 10, 13, 0.82);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
     }
 
-    .topbar-inner {
+    .nav {
+      height: 64px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 62px;
-      gap: 16px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
-      text-decoration: none;
+      gap: 11px;
       color: var(--text);
+      text-decoration: none;
       font-weight: 700;
-      font-size: 1.05rem;
+      font-size: 1.12rem;
       letter-spacing: -0.02em;
     }
 
-    .brand-mark {
-      width: 28px;
-      height: 28px;
-      border-radius: 6px;
-      background: var(--accent);
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--red);
       display: grid;
       place-items: center;
     }
 
-    .brand-mark svg {
-      width: 15px;
-      height: 15px;
+    .brand-icon svg {
+      width: 17px;
+      height: 17px;
       fill: #ffffff;
     }
 
-    .pkg-tag {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      color: var(--text-muted);
-      background: var(--surface-muted);
-      border: 1px solid var(--border);
-      padding: 2px 8px;
-      border-radius: 4px;
-    }
-
-    .nav-group {
+    .nav-links {
       display: flex;
+      gap: 24px;
       align-items: center;
-      gap: 18px;
     }
 
-    .nav-group a {
-      color: var(--text-muted);
+    .nav-links a {
+      color: var(--muted);
       text-decoration: none;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       font-weight: 500;
+      transition: color 0.18s ease;
     }
 
-    .nav-group a:hover {
+    .nav-links a:hover {
       color: var(--text);
-    }
-
-    .theme-btn {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 5px 10px;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-
-    .theme-btn:hover {
-      border-color: var(--border-strong);
     }
 
     .hero {
-      padding: 52px 0 48px;
+      padding: 68px 0 56px;
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 40px;
-      align-items: start;
-      border-bottom: 1px solid var(--border);
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 48px;
+      align-items: center;
     }
 
-    .eyebrow {
+    .release-pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      margin-bottom: 16px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--green-tint);
+      color: var(--green);
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 20px;
     }
 
-    .eyebrow-badge {
-      background: var(--ok-bg);
-      color: var(--ok-text);
-      font-weight: 600;
-      padding: 2px 8px;
-      border-radius: 4px;
+    .release-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
     }
 
     h1 {
-      font-size: clamp(2rem, 4vw, 2.85rem);
+      font-size: clamp(2.1rem, 4.6vw, 3.15rem);
       font-weight: 800;
       letter-spacing: -0.035em;
       line-height: 1.12;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
-    .lead {
-      font-size: 1.04rem;
-      color: var(--text-muted);
-      max-width: 540px;
-      margin-bottom: 28px;
+    .hero-text {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 520px;
+      margin-bottom: 30px;
     }
 
-    .download-actions {
+    .actions {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
-    .btn-download {
+    .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      background: var(--accent);
-      color: #ffffff;
-      text-decoration: none;
-      font-weight: 600;
+      gap: 9px;
+      padding: 14px 24px;
+      border-radius: 11px;
       font-size: 0.95rem;
-      padding: 13px 22px;
-      border-radius: 8px;
-      transition: background-color 0.15s ease;
-    }
-
-    .btn-download:hover {
-      background: var(--accent-hover);
-    }
-
-    .btn-folder {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: var(--surface);
-      color: var(--text);
-      text-decoration: none;
       font-weight: 600;
-      font-size: 0.92rem;
-      padding: 13px 18px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: background-color 0.18s ease, transform 0.14s ease;
     }
 
-    .btn-folder:hover {
-      border-color: var(--border-strong);
-      background: var(--surface-muted);
+    .btn:active {
+      transform: scale(0.98);
     }
 
-    .file-facts {
+    .btn-primary {
+      background: var(--red);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--red-hover);
+    }
+
+    .btn-ghost {
+      background: var(--bg-soft);
+      color: var(--text);
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg-hover);
+    }
+
+    .hero-meta {
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
-
-    .sim-panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-    }
-
-    .sim-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 11px 16px;
-      border-bottom: 1px solid var(--border);
-      background: var(--surface-muted);
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--text-muted);
-    }
-
-    .sim-live {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      color: var(--ok-text);
-      font-weight: 600;
-    }
-
-    .sim-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: currentColor;
-    }
-
-    .sim-body {
-      padding: 20px;
-    }
-
-    .sim-metrics {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
       gap: 12px;
-      margin-bottom: 16px;
+      font-size: 0.84rem;
+      color: var(--subtle);
     }
 
-    .metric-box {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 12px;
-      background: var(--bg);
+    .app-shot {
+      background: linear-gradient(180deg, #161920 0%, #101217 100%);
+      border-radius: 26px;
+      padding: 14px;
+      max-width: 286px;
+      width: 100%;
+      margin: 0 auto;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
-    .metric-label {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--text-muted);
-      margin-bottom: 4px;
+    .shot-screen {
+      background: #f1f3f4;
+      color: #202124;
+      border-radius: 18px;
+      padding: 22px 16px 18px;
+      text-align: center;
     }
 
-    .metric-value {
-      font-size: 1.55rem;
+    .shot-app-name {
+      font-size: 1.25rem;
       font-weight: 800;
+      color: #202124;
       letter-spacing: -0.02em;
     }
 
-    .metric-value.red {
-      color: var(--accent);
+    .shot-app-sub {
+      font-size: 0.74rem;
+      color: #5f6368;
+      margin-bottom: 16px;
     }
 
-    .sim-viewport {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 14px;
-      background: var(--bg);
+    .shot-panel {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 16px 12px;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
       margin-bottom: 14px;
     }
 
-    .sim-screen-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-
-    .sim-prompt-label {
-      font-size: 0.84rem;
-      font-weight: 600;
-    }
-
-    .sim-node-chip {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      padding: 3px 8px;
-      border-radius: 4px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    .sim-log {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      color: var(--text-muted);
-      border-top: 1px dashed var(--border);
-      padding-top: 8px;
-    }
-
-    .sim-controls {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    .sim-trigger {
-      font-family: var(--font-mono);
-      font-size: 0.73rem;
-      font-weight: 600;
-      padding: 8px 6px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      cursor: pointer;
-    }
-
-    .sim-trigger:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .block {
-      padding: 48px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .block:last-of-type {
-      border-bottom: none;
-    }
-
-    .block-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 24px;
-    }
-
-    .block-head h2 {
-      font-size: 1.45rem;
+    .shot-lbl {
+      font-size: 0.63rem;
       font-weight: 700;
-      letter-spacing: -0.02em;
+      letter-spacing: 0.05em;
+      color: #5f6368;
     }
 
-    .block-head p {
-      font-size: 0.92rem;
-      color: var(--text-muted);
+    .shot-num {
+      font-size: 2.35rem;
+      font-weight: 800;
+      color: #ff0000;
+      line-height: 1.1;
+      margin: 4px 0 10px;
     }
 
-    .rules-table-wrap {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow-x: auto;
+    .shot-sep {
+      height: 1px;
+      background: #e8eaed;
+      margin: 10px 0;
     }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      text-align: left;
-      font-size: 0.9rem;
+    .shot-time {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #202124;
+      margin-top: 4px;
     }
 
-    th {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--text-muted);
-      background: var(--surface-muted);
-      padding: 12px 16px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    td {
-      padding: 13px 16px;
-      border-bottom: 1px solid var(--border);
-      vertical-align: top;
-    }
-
-    tr:last-child td {
-      border-bottom: none;
-    }
-
-    .code-pill {
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      background: var(--surface-muted);
-      border: 1px solid var(--border);
-      padding: 2px 7px;
-      border-radius: 4px;
-      white-space: nowrap;
-    }
-
-    .setup-list {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-    }
-
-    .setup-row {
-      display: grid;
-      grid-template-columns: 44px 1fr;
-      gap: 14px;
-      padding: 22px 20px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .setup-row:last-child {
-      border-bottom: none;
-    }
-
-    .step-idx {
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
+    .shot-cta {
+      background: #ff0000;
+      color: #ffffff;
+      font-size: 0.76rem;
       font-weight: 600;
-      width: 32px;
-      height: 32px;
-      border-radius: 6px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface-muted);
+      padding: 10px;
+      border-radius: 9px;
+      margin-bottom: 8px;
+    }
+
+    .shot-reset {
+      font-size: 0.72rem;
+      color: #5f6368;
+      font-weight: 500;
+    }
+
+    .section {
+      padding: 56px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .section-head {
+      margin-bottom: 36px;
+    }
+
+    .section-head h2 {
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin-bottom: 8px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 0.98rem;
+      max-width: 580px;
+    }
+
+    .features-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px 44px;
+    }
+
+    .feature-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .feature-icon {
+      flex-shrink: 0;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--red-tint);
+      color: var(--red);
+      display: grid;
+      place-items: center;
+      margin-top: 2px;
+    }
+
+    .feature-icon svg {
+      width: 19px;
+      height: 19px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .feature-item h3 {
+      font-size: 1.02rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .feature-item p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 34px;
+      display: grid;
+      gap: 30px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 11px;
+      top: 8px;
+      bottom: 8px;
+      width: 1px;
+      background: var(--line-strong);
+    }
+
+    .t-step {
+      position: relative;
+    }
+
+    .t-dot {
+      position: absolute;
+      left: -34px;
+      top: 3px;
+      width: 23px;
+      height: 23px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 2px solid var(--red);
+      color: var(--text);
+      font-size: 0.72rem;
+      font-weight: 700;
       display: grid;
       place-items: center;
     }
 
-    .setup-row h3 {
-      font-size: 1rem;
-      font-weight: 700;
+    .t-step h3 {
+      font-size: 1.04rem;
+      font-weight: 600;
       margin-bottom: 6px;
     }
 
-    .setup-row p {
-      font-size: 0.92rem;
-      color: var(--text-muted);
-    }
-
-    .setup-row strong {
-      color: var(--text);
-    }
-
-    .pp-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 12px;
-    }
-
-    .pp-box {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 12px 14px;
-      font-size: 0.87rem;
-      color: var(--text-muted);
-    }
-
-    .pp-box-title {
-      display: block;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 4px;
-      font-size: 0.88rem;
-    }
-
-    .oem-panel {
-      margin-top: 18px;
-      background: var(--warn-bg);
-      border: 1px solid var(--warn-border);
-      border-radius: 10px;
-      padding: 18px 20px;
-    }
-
-    .oem-title {
-      font-weight: 700;
+    .t-step p {
+      color: var(--muted);
       font-size: 0.94rem;
-      color: var(--warn-text);
-      margin-bottom: 6px;
     }
 
-    .oem-desc {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      margin-bottom: 12px;
-    }
-
-    .oem-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 12px;
-    }
-
-    .oem-tab {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      padding: 6px 11px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text-muted);
-      cursor: pointer;
-    }
-
-    .oem-tab.active {
-      background: var(--text);
-      color: var(--bg);
-      border-color: var(--text);
+    .t-step strong {
+      color: var(--text);
       font-weight: 600;
     }
 
-    .oem-content {
-      display: none;
-      font-size: 0.9rem;
-      color: var(--text);
+    .pp-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 14px;
     }
 
-    .oem-content.active {
+    .pp-note {
+      background: var(--bg-soft);
+      border-radius: 12px;
+      padding: 15px 16px;
+      font-size: 0.89rem;
+      color: var(--muted);
+    }
+
+    .pp-note-head {
+      display: block;
+      color: var(--text);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .callout {
+      margin-top: 28px;
+      border-radius: 14px;
+      padding: 18px 20px;
+      font-size: 0.92rem;
+    }
+
+    .callout-info {
+      background: var(--blue-tint);
+      color: var(--muted);
+    }
+
+    .callout-info .callout-title {
+      color: var(--blue);
+      font-weight: 600;
+      margin-bottom: 4px;
       display: block;
     }
 
-    .two-col {
+    .callout-warn {
+      background: var(--amber-tint);
+      color: var(--muted);
+    }
+
+    .callout-warn .callout-title {
+      color: var(--amber);
+      font-weight: 600;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .oem-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .oem-pill {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--muted);
+      border: none;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .oem-pill:hover {
+      color: var(--text);
+    }
+
+    .oem-pill.active {
+      background: var(--amber);
+      color: #12100c;
+    }
+
+    .oem-body {
+      display: none;
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+
+    .oem-body.active {
+      display: block;
+    }
+
+    .release-split {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 20px;
+      gap: 44px;
     }
 
-    .panel-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 20px;
-    }
-
-    .panel-box h3 {
-      font-size: 1rem;
-      font-weight: 700;
+    .release-col h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
       margin-bottom: 14px;
     }
 
-    .kv-list {
+    .meta-rows {
       list-style: none;
     }
 
-    .kv-list li {
+    .meta-rows li {
       display: flex;
       justify-content: space-between;
-      gap: 12px;
-      padding: 9px 0;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.88rem;
+      gap: 16px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.9rem;
     }
 
-    .kv-list li:last-child {
+    .meta-rows li:last-child {
       border-bottom: none;
-      padding-bottom: 0;
     }
 
-    .kv-k {
-      color: var(--text-muted);
+    .meta-k {
+      color: var(--muted);
     }
 
-    .kv-v {
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
-      font-weight: 600;
+    .meta-v {
+      color: var(--text);
+      font-weight: 500;
       text-align: right;
     }
 
-    .notes-list {
-      padding-left: 18px;
+    .changes {
+      list-style: none;
       display: grid;
-      gap: 9px;
-      font-size: 0.9rem;
-      color: var(--text-muted);
+      gap: 11px;
+      font-size: 0.92rem;
+      color: var(--muted);
     }
 
-    .faq-stack {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: var(--surface);
-      overflow: hidden;
+    .changes li {
+      position: relative;
+      padding-left: 18px;
+    }
+
+    .changes li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--red);
+      font-weight: 700;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84em;
+      background: rgba(255, 255, 255, 0.07);
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: var(--text);
+    }
+
+    .faq-group {
+      divide-y: 1px solid var(--line);
     }
 
     details {
-      border-bottom: 1px solid var(--border);
-      padding: 16px 20px;
+      border-bottom: 1px solid var(--line);
+      padding: 18px 0;
     }
 
-    details:last-child {
-      border-bottom: none;
+    details:first-child {
+      border-top: 1px solid var(--line);
     }
 
     summary {
       font-weight: 600;
-      font-size: 0.95rem;
+      font-size: 0.98rem;
       cursor: pointer;
       list-style: none;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 16px;
     }
 
     summary::-webkit-details-marker {
@@ -674,369 +598,376 @@
 
     summary::after {
       content: "+";
-      font-family: var(--font-mono);
-      font-size: 1.1rem;
-      color: var(--text-muted);
+      font-size: 1.3rem;
+      color: var(--muted);
+      font-weight: 400;
     }
 
     details[open] summary::after {
       content: "−";
+      color: var(--red);
     }
 
     details p {
       margin-top: 10px;
-      font-size: 0.9rem;
-      color: var(--text-muted);
+      color: var(--muted);
+      font-size: 0.93rem;
+      max-width: 740px;
     }
 
-    .footer-bar {
-      border-top: 1px solid var(--border);
-      padding: 26px 0 40px;
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 32px 0 44px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      font-size: 0.84rem;
-      color: var(--text-muted);
+      gap: 16px;
+      font-size: 0.86rem;
+      color: var(--subtle);
     }
 
-    .copy-link-btn {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      background: var(--surface);
+    .share-btn {
+      background: var(--bg-soft);
       color: var(--text);
-      border: 1px solid var(--border);
-      padding: 7px 12px;
-      border-radius: 6px;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
       cursor: pointer;
+      transition: background-color 0.15s ease;
     }
 
-    .copy-link-btn:hover {
-      border-color: var(--border-strong);
+    .share-btn:hover {
+      background: var(--bg-hover);
     }
 
-    @media (max-width: 840px) {
+    @media (max-width: 820px) {
       .hero {
         grid-template-columns: 1fr;
-        padding: 36px 0;
+        padding: 46px 0 40px;
       }
-      .pp-grid,
-      .two-col {
+      .hero-copy {
+        text-align: center;
+      }
+      .hero-text {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .actions,
+      .hero-meta {
+        justify-content: center;
+      }
+      .features-list,
+      .pp-split,
+      .release-split {
         grid-template-columns: 1fr;
+        gap: 24px;
       }
     }
 
-    @media (max-width: 600px) {
-      .pkg-tag,
-      .nav-group a {
-        display: none;
+    @media (max-width: 560px) {
+      .nav-links {
+        gap: 16px;
       }
-      .btn-download,
-      .btn-folder {
+      .nav-links a {
+        font-size: 0.84rem;
+      }
+      .btn {
         width: 100%;
-      }
-      .setup-row {
-        grid-template-columns: 1fr;
-        gap: 10px;
       }
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="wrap topbar-inner">
+  <header>
+    <div class="container nav">
       <a href="#" class="brand">
-        <span class="brand-mark">
+        <span class="brand-icon">
           <svg viewBox="0 0 24 24"><path d="M5 5v14l11-7L5 5zm12 0h2v14h-2V5z"/></svg>
         </span>
         <span>AutoSkip</span>
-        <span class="pkg-tag">com.example.autoskip</span>
       </a>
-      <nav class="nav-group">
-        <a href="#triggers">Triggers</a>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
         <a href="#install">Setup</a>
-        <a href="#release">Release Info</a>
+        <a href="#release">APK Info</a>
         <a href="#faq">FAQ</a>
-        <button id="themeToggle" class="theme-btn" type="button">Dark Mode</button>
       </nav>
     </div>
   </header>
 
-  <main class="wrap">
+  <main class="container">
     <section class="hero">
-      <div>
-        <div class="eyebrow">
-          <span id="releaseBadge" class="eyebrow-badge">v1.0 Signed APK</span>
-          <span>Android 7.0+ • No Root</span>
+      <div class="hero-copy">
+        <div class="release-pill">
+          <span class="release-dot"></span>
+          <span id="badgeText">v1.0 • Signed Release APK</span>
         </div>
-        <h1>Skip YouTube ads and playback prompts hands-free.</h1>
-        <p class="lead">
-          AutoSkip runs as a lightweight Android Accessibility Service scoped strictly to the official YouTube app—tapping Skip Ad, clearing surveys, and confirming "Continue watching?" prompts automatically.
+        <h1>Skip YouTube Ads &amp; Prompts Automatically</h1>
+        <p class="hero-text">
+          A lightweight Android background service that taps Skip Ad, closes survey pop-ups, and keeps long playlists running without you touching the screen.
         </p>
 
-        <div class="download-actions">
-          <a id="downloadApkBtn" href="#" class="btn-download" target="_blank" rel="noopener noreferrer">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 16l-5-5h3V4h4v7h3l-5 5zm-7 2h14v2H5v-2z"/></svg>
-            <span id="downloadBtnLabel">Download AutoSkip-v1.0.apk</span>
+        <div class="actions">
+          <a id="downloadApkBtn" href="#" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 16l-5-5h3V4h4v7h3l-5 5zm-7 2h14v2H5v-2z"/></svg>
+            <span id="downloadBtnText">Download AutoSkip-v1.0.apk</span>
           </a>
-          <a id="driveFolderBtn" href="#" class="btn-folder" target="_blank" rel="noopener noreferrer">
+          <a id="driveFolderBtn" href="#" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">
             Google Drive Folder
           </a>
         </div>
 
-        <div class="file-facts">
-          <span id="factFile">AutoSkip-v1.0.apk</span>
+        <div class="hero-meta">
+          <span id="metaSize">5.3 MB</span>
           <span>•</span>
-          <span id="factSize">5.3 MB</span>
+          <span>Android 7.0+ (API 24)</span>
           <span>•</span>
-          <span>Target: com.google.android.youtube</span>
+          <span>No Root Needed</span>
         </div>
       </div>
 
-      <aside class="sim-panel" aria-label="Interactive Accessibility Service Simulator">
-        <div class="sim-header">
-          <span>SkipAdService.java</span>
-          <span class="sim-live"><span class="sim-dot"></span>LISTENING</span>
+      <div class="app-shot" aria-hidden="true">
+        <div class="shot-screen">
+          <div class="shot-app-name">AutoSkip</div>
+          <div class="shot-app-sub">Background Ad Skipper</div>
+          <div class="shot-panel">
+            <div class="shot-lbl">TOTAL ADS SKIPPED</div>
+            <div class="shot-num">28</div>
+            <div class="shot-sep"></div>
+            <div class="shot-lbl">ESTIMATED TIME SAVED</div>
+            <div class="shot-time">2 min 20 sec</div>
+          </div>
+          <div class="shot-cta">Accessibility Settings</div>
+          <div class="shot-reset">Reset Statistics</div>
         </div>
-        <div class="sim-body">
-          <div class="sim-metrics">
-            <div class="metric-box">
-              <div class="metric-label">Skipped Count</div>
-              <div id="simCount" class="metric-value red">14</div>
-            </div>
-            <div class="metric-box">
-              <div class="metric-label">Time Saved</div>
-              <div id="simTime" class="metric-value">1m 10s</div>
-            </div>
-          </div>
-
-          <div class="sim-viewport">
-            <div class="sim-screen-row">
-              <span id="simPrompt" class="sim-prompt-label">YouTube player idle</span>
-              <span id="simBadge" class="sim-node-chip">READY</span>
-            </div>
-            <div id="simLog" class="sim-log">Tap a trigger below to test node matching.</div>
-          </div>
-
-          <div class="sim-controls">
-            <button class="sim-trigger" type="button" data-node="Skip ad" data-mode="Substring match">Skip Ad</button>
-            <button class="sim-trigger" type="button" data-node="Skip survey" data-mode="Substring match">Survey</button>
-            <button class="sim-trigger" type="button" data-node="Yes" data-mode="Exact match">Still Listening</button>
-          </div>
-        </div>
-      </aside>
-    </section>
-
-    <section id="triggers" class="block">
-      <div class="block-head">
-        <h2>Detected YouTube UI Triggers</h2>
-        <p>Only window events from <span class="code-pill">com.google.android.youtube</span> are inspected on-device.</p>
-      </div>
-
-      <div class="rules-table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Target Text</th>
-              <th>Match Mode</th>
-              <th>Scenario Handled</th>
-              <th>Action</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><span class="code-pill">Skip ad</span> / <span class="code-pill">Skip Ads</span></td>
-              <td>Substring</td>
-              <td>Skippable pre-roll and mid-roll video advertisements</td>
-              <td>Clicks button or clickable parent node</td>
-            </tr>
-            <tr>
-              <td><span class="code-pill">Not now</span> / <span class="code-pill">No thanks</span></td>
-              <td>Substring</td>
-              <td>YouTube Premium trial pop-ups and overlay banners</td>
-              <td>Dismisses prompt immediately</td>
-            </tr>
-            <tr>
-              <td><span class="code-pill">Skip survey</span></td>
-              <td>Substring</td>
-              <td>In-player viewer feedback questionnaires</td>
-              <td>Skips survey back to video</td>
-            </tr>
-            <tr>
-              <td><span class="code-pill">Play Now</span></td>
-              <td>Substring</td>
-              <td>"Up Next" autoplay countdown screen between videos</td>
-              <td>Starts next video without waiting</td>
-            </tr>
-            <tr>
-              <td><span class="code-pill">Yes</span></td>
-              <td>Exact match</td>
-              <td>"Video paused. Continue watching?" during long music sessions</td>
-              <td>Clicks exact "Yes" button without false clicks on video titles</td>
-            </tr>
-          </tbody>
-        </table>
       </div>
     </section>
 
-    <section id="install" class="block">
-      <div class="block-head">
-        <h2>Installation &amp; Android Permissions</h2>
-        <p>Complete these four steps after downloading the signed APK.</p>
+    <section id="features" class="section">
+      <div class="section-head">
+        <h2>What AutoSkip Handles</h2>
+        <p>The service watches only the official YouTube app and presses playback prompts the moment they appear.</p>
       </div>
 
-      <div class="setup-list">
-        <div class="setup-row">
-          <div class="step-idx">01</div>
+      <div class="features-list">
+        <div class="feature-item">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19"></line></svg>
+          </div>
           <div>
-            <h3>Download and open AutoSkip-v1.0.apk</h3>
-            <p>Tap <strong>Download AutoSkip-v1.0.apk</strong> at the top of this page. Open the downloaded file from your browser or Files app and enable <strong>Install unknown apps</strong> if Android asks.</p>
+            <h3>Instant Ad Skipping</h3>
+            <p>Detects and presses "Skip ad" and "Skip Ads" buttons as soon as the countdown finishes.</p>
           </div>
         </div>
 
-        <div class="setup-row">
-          <div class="step-idx">02</div>
+        <div class="feature-item">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </div>
           <div>
-            <h3>Allow installation past Google Play Protect</h3>
-            <p>Because AutoSkip uses Accessibility permissions outside the Play Store, Google Play Protect displays a security warning during sideloading:</p>
-            <div class="pp-grid">
-              <div class="pp-box">
-                <span class="pp-box-title">Standard Warning Popup</span>
-                Tap <strong>More details</strong> on the Play Protect dialog, then tap <strong>Install anyway</strong>.
-              </div>
-              <div class="pp-box">
-                <span class="pp-box-title">Android 14+ ("OK"-Only Block)</span>
-                Open the <strong>Google Play Store</strong> → tap your <strong>Profile icon</strong> → <strong>Play Protect → Settings (gear icon)</strong> → temporarily turn off <strong>Scan apps with Play Protect</strong>, install the APK, and turn scanning back on.
-              </div>
+            <h3>Closes Pop-Ups &amp; Surveys</h3>
+            <p>Dismisses "Not now", "No thanks", and mid-video "Skip survey" overlays without interrupting playback.</p>
+          </div>
+        </div>
+
+        <div class="feature-item">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+          </div>
+          <div>
+            <h3>Uninterrupted Music Listening</h3>
+            <p>Clicks "Yes" on "Video paused. Continue watching?" checks and taps "Play Now" on Up Next screens.</p>
+          </div>
+        </div>
+
+        <div class="feature-item">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+          </div>
+          <div>
+            <h3>Skip Counter &amp; Time Saved</h3>
+            <p>Keeps a local tally of skipped ads and estimates total time saved right inside the main screen.</p>
+          </div>
+        </div>
+
+        <div class="feature-item">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"></path><line x1="12" y1="2" x2="12" y2="12"></line></svg>
+          </div>
+          <div>
+            <h3>Starts Automatically on Boot</h3>
+            <p>Initializes in the background after your phone restarts so you do not have to reopen the app.</p>
+          </div>
+        </div>
+
+        <div class="feature-item">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+          </div>
+          <div>
+            <h3>Scoped Strictly to YouTube</h3>
+            <p>Filtered to <code>com.google.android.youtube</code> locally on your phone with zero external network calls.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="install" class="section">
+      <div class="section-head">
+        <h2>How to Install &amp; Enable</h2>
+        <p>Follow these four steps after downloading the APK from Google Drive.</p>
+      </div>
+
+      <div class="timeline">
+        <div class="t-step">
+          <div class="t-dot">1</div>
+          <h3>Download AutoSkip-v1.0.apk</h3>
+          <p>Tap <strong>Download AutoSkip-v1.0.apk</strong> above. Open the file from your browser or Downloads folder and allow <strong>Install unknown apps</strong> if prompted.</p>
+        </div>
+
+        <div class="t-step">
+          <div class="t-dot">2</div>
+          <h3>Allow Installation Past Google Play Protect</h3>
+          <p>Because AutoSkip uses Accessibility permissions outside the Play Store, Google Play Protect displays a warning during installation:</p>
+          <div class="pp-split">
+            <div class="pp-note">
+              <span class="pp-note-head">Standard Warning Popup</span>
+              Tap <strong>More details</strong> on the Play Protect dialog, then tap <strong>Install anyway</strong>.
+            </div>
+            <div class="pp-note">
+              <span class="pp-note-head">If Only an "OK" Button Appears (Android 14+)</span>
+              Open the <strong>Google Play Store</strong>, tap your <strong>Profile icon</strong> (top-right), go to <strong>Play Protect → Settings (gear icon)</strong>, temporarily turn off <strong>Scan apps with Play Protect</strong>, install the APK, and turn scanning back on afterward.
             </div>
           </div>
         </div>
 
-        <div class="setup-row">
-          <div class="step-idx">03</div>
-          <div>
-            <h3>Unlock Restricted Settings (Android 13 and newer)</h3>
-            <p>Open <strong>Settings → Apps → AutoSkip</strong>, tap the <strong>three-dot menu (⋮)</strong> in the top-right corner, and select <strong>Allow restricted settings</strong> so Android unlocks the Accessibility toggle.</p>
-          </div>
+        <div class="t-step">
+          <div class="t-dot">3</div>
+          <h3>Unlock Restricted Settings (Android 13+)</h3>
+          <p>On Android 13, 14, and newer, open <strong>Settings → Apps → AutoSkip</strong>, tap the <strong>three-dot menu (⋮)</strong> in the top-right corner, and select <strong>Allow restricted settings</strong>.</p>
         </div>
 
-        <div class="setup-row">
-          <div class="step-idx">04</div>
-          <div>
-            <h3>Turn on Auto Skip Service</h3>
-            <p>Launch <strong>AutoSkip</strong>, tap <strong>Accessibility Settings</strong>, open <strong>Downloaded apps → Auto Skip Service</strong>, and switch it <strong>On</strong>.</p>
-          </div>
+        <div class="t-step">
+          <div class="t-dot">4</div>
+          <h3>Turn On Auto Skip Service</h3>
+          <p>Open <strong>AutoSkip</strong>, tap <strong>Accessibility Settings</strong>, select <strong>Auto Skip Service</strong> under Downloaded Apps, and toggle it <strong>On</strong>.</p>
         </div>
       </div>
 
-      <div class="oem-panel">
-        <div class="oem-title">Keep AutoSkip Active in the Background (OEM Battery Settings)</div>
-        <p class="oem-desc">Select your phone manufacturer to prevent Android from closing the service when the screen locks or reboots:</p>
-        <div class="oem-tabs" role="tablist">
-          <button class="oem-tab active" type="button" data-oem="samsung">Samsung</button>
-          <button class="oem-tab" type="button" data-oem="xiaomi">Xiaomi / POCO / Redmi</button>
-          <button class="oem-tab" type="button" data-oem="oppo">Oppo / Realme / OnePlus</button>
-          <button class="oem-tab" type="button" data-oem="vivo">Vivo / iQOO</button>
+      <div class="callout callout-info">
+        <span class="callout-title">Why Does Play Protect Show a Warning?</span>
+        Google Play Protect flags sideloaded APKs that declare Accessibility permissions to read screen elements. AutoSkip only inspects UI nodes inside <code>com.google.android.youtube</code> on your device and never collects or sends personal data.
+      </div>
+
+      <div class="callout callout-warn">
+        <span class="callout-title">Keep AutoSkip Running in the Background</span>
+        Select your phone brand below to prevent Android from closing the service when the screen turns off:
+        <div class="oem-pills" role="tablist">
+          <button class="oem-pill active" type="button" data-oem="samsung">Samsung</button>
+          <button class="oem-pill" type="button" data-oem="xiaomi">Xiaomi / Redmi / POCO</button>
+          <button class="oem-pill" type="button" data-oem="oppo">Oppo / Realme / OnePlus</button>
+          <button class="oem-pill" type="button" data-oem="vivo">Vivo / iQOO</button>
         </div>
-        <div id="oem-samsung" class="oem-content active">
-          Open <strong>Settings → Apps → AutoSkip → Battery</strong> and select <strong>Unrestricted</strong>. Also verify under <strong>Device care → Battery → Background usage limits</strong> that AutoSkip is not in Sleeping or Deep sleeping apps.
+        <div id="oem-samsung" class="oem-body active">
+          Open <strong>Settings → Apps → AutoSkip → Battery</strong> and select <strong>Unrestricted</strong>. Also check <strong>Device care → Battery → Background usage limits</strong> to ensure AutoSkip is not in Sleeping apps.
         </div>
-        <div id="oem-xiaomi" class="oem-content">
-          Long-press the <strong>AutoSkip</strong> icon → <strong>App info</strong> → enable <strong>Autostart</strong>, then open <strong>Battery saver</strong> and choose <strong>No restrictions</strong>.
+        <div id="oem-xiaomi" class="oem-body">
+          Long-press the <strong>AutoSkip</strong> icon, tap <strong>App info</strong>, enable <strong>Autostart</strong>, then open <strong>Battery saver</strong> and choose <strong>No restrictions</strong>.
         </div>
-        <div id="oem-oppo" class="oem-content">
-          Open <strong>Settings → Apps → App management → AutoSkip → Battery usage</strong> and enable <strong>Allow foreground activity</strong>, <strong>Allow background activity</strong>, and <strong>Allow auto-launch</strong>.
+        <div id="oem-oppo" class="oem-body">
+          Open <strong>Settings → Apps → App management → AutoSkip → Battery usage</strong> and turn on <strong>Allow foreground activity</strong>, <strong>Allow background activity</strong>, and <strong>Allow auto-launch</strong>.
         </div>
-        <div id="oem-vivo" class="oem-content">
+        <div id="oem-vivo" class="oem-body">
           Open <strong>Settings → Apps → See all apps → AutoSkip → Battery</strong> and select <strong>Unrestricted</strong>, then enable <strong>Autostart</strong> inside <strong>iManager → App management</strong>.
         </div>
       </div>
     </section>
 
-    <section id="release" class="block">
-      <div class="block-head">
-        <h2>Release Manifest &amp; Build Notes</h2>
+    <section id="release" class="section">
+      <div class="section-head">
+        <h2>APK Details &amp; Release Notes</h2>
         <p>Signed release build hosted on Google Drive.</p>
       </div>
 
-      <div class="two-col">
-        <div class="panel-box">
-          <h3>APK Metadata</h3>
-          <ul class="kv-list">
+      <div class="release-split">
+        <div class="release-col">
+          <h3>Package Details</h3>
+          <ul class="meta-rows">
             <li>
-              <span class="kv-k">File Name</span>
-              <span id="metaFileName" class="kv-v">AutoSkip-v1.0.apk</span>
+              <span class="meta-k">File Name</span>
+              <span id="specFileName" class="meta-v">AutoSkip-v1.0.apk</span>
             </li>
             <li>
-              <span class="kv-k">Package ID</span>
-              <span class="kv-v">com.example.autoskip</span>
+              <span class="meta-k">Package Name</span>
+              <span class="meta-v"><code>com.example.autoskip</code></span>
             </li>
             <li>
-              <span class="kv-k">Version</span>
-              <span id="metaVersion" class="kv-v">v1.0 (Build 1)</span>
+              <span class="meta-k">Version</span>
+              <span id="specVersion" class="meta-v">v1.0 (Build 1)</span>
             </li>
             <li>
-              <span class="kv-k">Download Size</span>
-              <span id="metaSize" class="kv-v">5.3 MB</span>
+              <span class="meta-k">File Size</span>
+              <span id="specSize" class="meta-v">5.3 MB</span>
             </li>
             <li>
-              <span class="kv-k">Minimum OS</span>
-              <span class="kv-v">Android 7.0 (API 24)</span>
+              <span class="meta-k">Minimum Android</span>
+              <span class="meta-v">Android 7.0 (API 24)</span>
             </li>
             <li>
-              <span class="kv-k">Permissions</span>
-              <span class="kv-v">Accessibility, Boot Completed</span>
+              <span class="meta-k">Permissions</span>
+              <span class="meta-v">Accessibility, Boot Completed</span>
             </li>
           </ul>
         </div>
 
-        <div class="panel-box">
-          <h3>Changelog — v1.0</h3>
-          <ul class="notes-list">
-            <li>Added Accessibility Service filtered to <span class="code-pill">com.google.android.youtube</span>.</li>
-            <li>Added automatic clicks for "Skip ad", "Skip Ads", "Not now", "No thanks", "Skip survey", and "Play Now".</li>
-            <li>Added exact-match "Yes" clicker for "Video paused. Continue watching?" prompts.</li>
-            <li>Added local <span class="code-pill">SharedPreferences</span> counter with 2-second debounce and reset button.</li>
-            <li>Added <span class="code-pill">BOOT_COMPLETED</span> receiver to initialize on device startup.</li>
+        <div class="release-col">
+          <h3>Included in v1.0</h3>
+          <ul class="changes">
+            <li>Clicks "Skip ad" and "Skip Ads" buttons automatically inside YouTube.</li>
+            <li>Dismisses "Not now", "No thanks", and "Skip survey" prompts.</li>
+            <li>Uses exact text matching to tap "Yes" on "Video paused. Continue watching?" checks.</li>
+            <li>Taps "Play Now" on Up Next countdown screens.</li>
+            <li>Saves total skipped count and estimated time saved locally with a reset option.</li>
           </ul>
         </div>
       </div>
     </section>
 
-    <section id="faq" class="block">
-      <div class="block-head">
-        <h2>Common Questions</h2>
-        <p>Troubleshooting and privacy details.</p>
+    <section id="faq" class="section">
+      <div class="section-head">
+        <h2>Frequently Asked Questions</h2>
       </div>
 
-      <div class="faq-stack">
+      <div class="faq-group">
         <details>
-          <summary>Why does Google Play Protect warn about sideloading this APK?</summary>
-          <p>Play Protect flags any APK installed outside Google Play that declares <span class="code-pill">BIND_ACCESSIBILITY_SERVICE</span>. AutoSkip only inspects UI nodes inside the YouTube app locally on your phone and does not collect or transmit any user data.</p>
+          <summary>Why is the app not pressing Skip Ad after installation?</summary>
+          <p>Verify that you completed Step 4 and switched <strong>Auto Skip Service</strong> ON inside Android's Accessibility settings. If Android disables it later, apply the battery setting for your phone brand above.</p>
         </details>
 
         <details>
-          <summary>Can AutoSkip see passwords or other apps on my screen?</summary>
-          <p>No. The service configuration sets <span class="code-pill">android:packageNames="com.google.android.youtube"</span>, so Android does not deliver accessibility events from keyboards, banking apps, or messages to AutoSkip.</p>
+          <summary>Does AutoSkip work in languages other than English?</summary>
+          <p>Release v1.0 matches English button labels ("Skip ad", "Skip Ads", "Not now", "No thanks", "Play Now", and "Yes"). Set your YouTube app language to English for reliable detection.</p>
         </details>
 
         <details>
-          <summary>Does it work if YouTube is set to a language other than English?</summary>
-          <p>v1.0 matches English button labels ("Skip ad", "Skip Ads", "Not now", "No thanks", "Play Now", and "Yes"). Set your YouTube app language to English for consistent detection.</p>
+          <summary>Can AutoSkip read passwords or other apps on my device?</summary>
+          <p>No. The accessibility configuration restricts events exclusively to <code>com.google.android.youtube</code>, so Android never sends screen content from keyboards, banking apps, or messages to AutoSkip.</p>
         </details>
 
         <details>
-          <summary>How do I install future updates without losing my skip statistics?</summary>
-          <p>Download the newer signed APK from the Google Drive folder and install it directly over your existing installation without uninstalling first.</p>
+          <summary>How do I update to a future version without losing my stats?</summary>
+          <p>Download the newer signed APK from the Google Drive folder and install it directly over your existing app without uninstalling first.</p>
         </details>
       </div>
     </section>
   </main>
 
-  <footer class="wrap footer-bar">
-    <span>AutoSkip for Android • Hosted on Google Drive</span>
-    <button id="copyPageBtn" class="copy-link-btn" type="button">Copy Page URL</button>
+  <footer class="container">
+    <span>AutoSkip for Android • Hosted via Google Drive</span>
+    <button id="copyPageBtn" class="share-btn" type="button">Copy Page Link</button>
   </footer>
 
   <script>
@@ -1061,66 +992,30 @@
       return shareUrl;
     }
 
-    document.getElementById("releaseBadge").textContent = APP_CONFIG.version + " Signed APK";
-    document.getElementById("downloadBtnLabel").textContent = "Download " + APP_CONFIG.fileName;
-    document.getElementById("factFile").textContent = APP_CONFIG.fileName;
-    document.getElementById("factSize").textContent = APP_CONFIG.fileSize;
-    document.getElementById("metaFileName").textContent = APP_CONFIG.fileName;
-    document.getElementById("metaVersion").textContent = APP_CONFIG.version + " (Build " + APP_CONFIG.buildNumber + ")";
+    document.getElementById("badgeText").textContent = APP_CONFIG.version + " • Signed Release APK";
+    document.getElementById("downloadBtnText").textContent = "Download " + APP_CONFIG.fileName;
     document.getElementById("metaSize").textContent = APP_CONFIG.fileSize;
+    document.getElementById("specFileName").textContent = APP_CONFIG.fileName;
+    document.getElementById("specVersion").textContent = APP_CONFIG.version + " (Build " + APP_CONFIG.buildNumber + ")";
+    document.getElementById("specSize").textContent = APP_CONFIG.fileSize;
 
     const downloadBtn = document.getElementById("downloadApkBtn");
     downloadBtn.href = buildDirectDriveDownloadUrl(APP_CONFIG.driveApkFileLink);
     downloadBtn.setAttribute("download", APP_CONFIG.fileName);
     document.getElementById("driveFolderBtn").href = APP_CONFIG.driveFolderLink;
 
-    const themeToggle = document.getElementById("themeToggle");
-    themeToggle.addEventListener("click", function () {
-      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-      if (isDark) {
-        document.documentElement.removeAttribute("data-theme");
-        themeToggle.textContent = "Dark Mode";
-      } else {
-        document.documentElement.setAttribute("data-theme", "dark");
-        themeToggle.textContent = "Light Mode";
-      }
-    });
-
-    let simCount = 14;
-    const simCountEl = document.getElementById("simCount");
-    const simTimeEl = document.getElementById("simTime");
-    const simPromptEl = document.getElementById("simPrompt");
-    const simBadgeEl = document.getElementById("simBadge");
-    const simLogEl = document.getElementById("simLog");
-
-    document.querySelectorAll(".sim-trigger").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        const nodeText = btn.getAttribute("data-node");
-        const mode = btn.getAttribute("data-mode");
-        simCount += 1;
-        simCountEl.textContent = String(simCount);
-        const totalSec = simCount * 5;
-        const mins = Math.floor(totalSec / 60);
-        const secs = totalSec % 60;
-        simTimeEl.textContent = mins > 0 ? mins + "m " + secs + "s" : secs + "s";
-        simPromptEl.textContent = 'Detected node: "' + nodeText + '"';
-        simBadgeEl.textContent = "ACTION_CLICK";
-        simLogEl.textContent = mode + " → clicked parent node (+5s saved)";
-      });
-    });
-
-    const oemTabs = document.querySelectorAll(".oem-tab");
-    const oemPanels = document.querySelectorAll(".oem-content");
-    oemTabs.forEach(function (tab) {
-      tab.addEventListener("click", function () {
-        const key = tab.getAttribute("data-oem");
-        oemTabs.forEach(function (t) {
-          t.classList.remove("active");
-        });
-        oemPanels.forEach(function (p) {
+    const oemPills = document.querySelectorAll(".oem-pill");
+    const oemBodies = document.querySelectorAll(".oem-body");
+    oemPills.forEach(function (pill) {
+      pill.addEventListener("click", function () {
+        const key = pill.getAttribute("data-oem");
+        oemPills.forEach(function (p) {
           p.classList.remove("active");
         });
-        tab.classList.add("active");
+        oemBodies.forEach(function (b) {
+          b.classList.remove("active");
+        });
+        pill.classList.add("active");
         document.getElementById("oem-" + key).classList.add("active");
       });
     });
@@ -1128,10 +1023,10 @@
     const copyBtn = document.getElementById("copyPageBtn");
     copyBtn.addEventListener("click", function () {
       navigator.clipboard.writeText(window.location.href).then(function () {
-        copyBtn.textContent = "Copied";
+        copyBtn.textContent = "Link Copied";
         setTimeout(function () {
-          copyBtn.textContent = "Copy Page URL";
-        }, 1800);
+          copyBtn.textContent = "Copy Page Link";
+        }, 2000);
       });
     });
   </script>
