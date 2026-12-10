@@ -200,9 +200,20 @@
     .hero-meta {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       gap: 12px;
       font-size: 0.84rem;
       color: var(--subtle);
+    }
+
+    .meta-downloads {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .meta-downloads strong {
+      color: var(--green);
+      font-weight: 700;
     }
 
     .app-shot {
@@ -568,10 +579,6 @@
       color: var(--text);
     }
 
-    .faq-group {
-      divide-y: 1px solid var(--line);
-    }
-
     details {
       border-bottom: 1px solid var(--line);
       padding: 18px 0;
@@ -721,6 +728,8 @@
         </div>
 
         <div class="hero-meta">
+          <span class="meta-downloads"><strong id="downloadCount">0</strong> Downloads</span>
+          <span>•</span>
           <span id="metaSize">5.3 MB</span>
           <span>•</span>
           <span>Android 7.0+ (API 24)</span>
@@ -977,7 +986,9 @@
       fileName: "AutoSkip-v1.0.apk",
       fileSize: "5.3 MB",
       driveApkFileLink: "https://drive.google.com/file/d/1JNQ523mW7a6iUVL8teQtznMvd-HXJkMc/view?usp=sharing",
-      driveFolderLink: "https://drive.google.com/drive/folders/1ldfPtpkXr9DlqXGqVDAD0MoWKXm6iXma?usp=sharing"
+      driveFolderLink: "https://drive.google.com/drive/folders/1ldfPtpkXr9DlqXGqVDAD0MoWKXm6iXma?usp=sharing",
+      counterNamespace: "autoskip-android-release",
+      counterKey: "apk-downloads"
     };
 
     function buildDirectDriveDownloadUrl(shareUrl) {
@@ -1003,6 +1014,51 @@
     downloadBtn.href = buildDirectDriveDownloadUrl(APP_CONFIG.driveApkFileLink);
     downloadBtn.setAttribute("download", APP_CONFIG.fileName);
     document.getElementById("driveFolderBtn").href = APP_CONFIG.driveFolderLink;
+
+    const downloadCountEl = document.getElementById("downloadCount");
+    const counterBaseUrl = "https://api.counterapi.dev/v1/" + APP_CONFIG.counterNamespace + "/" + APP_CONFIG.counterKey;
+    const localCacheKey = "autoskip_click_count_cache";
+    let currentCount = parseInt(localStorage.getItem(localCacheKey) || "0", 10);
+
+    function renderCount(value) {
+      currentCount = value;
+      downloadCountEl.textContent = Number(value).toLocaleString();
+      localStorage.setItem(localCacheKey, String(value));
+    }
+
+    renderCount(currentCount);
+
+    fetch(counterBaseUrl + "/", { cache: "no-store" })
+      .then(function (response) {
+        if (!response.ok) {
+          throw new Error("Counter unavailable");
+        }
+        return response.json();
+      })
+      .then(function (data) {
+        if (typeof data.count === "number") {
+          renderCount(data.count);
+        }
+      })
+      .catch(function () {});
+
+    downloadBtn.addEventListener("click", function () {
+      renderCount(currentCount + 1);
+      fetch(counterBaseUrl + "/up", {
+        method: "GET",
+        keepalive: true,
+        cache: "no-store"
+      })
+        .then(function (response) {
+          return response.ok ? response.json() : null;
+        })
+        .then(function (data) {
+          if (data && typeof data.count === "number") {
+            renderCount(data.count);
+          }
+        })
+        .catch(function () {});
+    });
 
     const oemPills = document.querySelectorAll(".oem-pill");
     const oemBodies = document.querySelectorAll(".oem-body");
