@@ -50,6 +50,20 @@
       padding: 0 22px;
     }
 
+    .inapp-banner {
+      display: none;
+      background: var(--amber);
+      color: #12100c;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 10px 16px;
+      text-align: center;
+    }
+
+    .inapp-banner.visible {
+      display: block;
+    }
+
     header {
       position: sticky;
       top: 0;
@@ -688,6 +702,10 @@
   </style>
 </head>
 <body>
+  <div id="inappBanner" class="inapp-banner">
+    Opened inside an in-app browser. If the download does not start, tap the menu (⋮ or •••) and choose Open in Chrome / external browser.
+  </div>
+
   <header>
     <div class="container nav">
       <a href="#" class="brand">
@@ -708,27 +726,27 @@
   <main class="container">
     <section class="hero">
       <div class="hero-copy">
-        <!-- <div class="release-pill">
+        <div class="release-pill">
           <span class="release-dot"></span>
           <span id="badgeText">v1.0 • Signed Release APK</span>
-        </div> -->
+        </div>
         <h1>Skip YouTube Ads &amp; Prompts Automatically</h1>
         <p class="hero-text">
           A lightweight Android background service that taps Skip Ad, closes survey pop-ups, and keeps long playlists running without you touching the screen.
         </p>
 
         <div class="actions">
-          <a id="downloadApkBtn" href="#" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+          <a id="downloadApkBtn" href="https://drive.google.com/uc?export=download&id=1JNQ523mW7a6iUVL8teQtznMvd-HXJkMc" class="btn btn-primary">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 16l-5-5h3V4h4v7h3l-5 5zm-7 2h14v2H5v-2z"/></svg>
             <span id="downloadBtnText">Download AutoSkip-v1.0.apk</span>
           </a>
-          <a id="driveFolderBtn" href="#" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">
+          <a id="driveFolderBtn" href="https://drive.google.com/drive/folders/1ldfPtpkXr9DlqXGqVDAD0MoWKXm6iXma?usp=sharing" class="btn btn-ghost">
             Google Drive Folder
           </a>
         </div>
 
         <div class="hero-meta">
-          <span class="meta-downloads"><strong id="downloadCount">...</strong> Downloads</span>
+          <span class="meta-downloads"><strong id="downloadCount">0</strong> Downloads</span>
           <span>•</span>
           <span id="metaSize">5.3 MB</span>
           <span>•</span>
@@ -993,13 +1011,18 @@
     function buildDirectDriveDownloadUrl(shareUrl) {
       const fileMatch = shareUrl.match(/\/d\/([a-zA-Z0-9_-]+)/);
       if (fileMatch && fileMatch[1]) {
-        return "https://drive.usercontent.google.com/download?id=" + fileMatch[1] + "&export=download&confirm=t";
+        return "https://drive.google.com/uc?export=download&id=" + fileMatch[1];
       }
       const idParamMatch = shareUrl.match(/[?&]id=([a-zA-Z0-9_-]+)/);
       if (idParamMatch && idParamMatch[1]) {
-        return "https://drive.usercontent.google.com/download?id=" + idParamMatch[1] + "&export=download&confirm=t";
+        return "https://drive.google.com/uc?export=download&id=" + idParamMatch[1];
       }
       return shareUrl;
+    }
+
+    const ua = navigator.userAgent || "";
+    if (/FBAN|FBAV|Instagram|Line|MicroMessenger/i.test(ua)) {
+      document.getElementById("inappBanner").classList.add("visible");
     }
 
     document.getElementById("badgeText").textContent = APP_CONFIG.version + " • Signed Release APK";
@@ -1009,9 +1032,9 @@
     document.getElementById("specVersion").textContent = APP_CONFIG.version + " (Build " + APP_CONFIG.buildNumber + ")";
     document.getElementById("specSize").textContent = APP_CONFIG.fileSize;
 
+    const directApkUrl = buildDirectDriveDownloadUrl(APP_CONFIG.driveApkFileLink);
     const downloadBtn = document.getElementById("downloadApkBtn");
-    downloadBtn.href = buildDirectDriveDownloadUrl(APP_CONFIG.driveApkFileLink);
-    downloadBtn.setAttribute("download", APP_CONFIG.fileName);
+    downloadBtn.href = directApkUrl;
     document.getElementById("driveFolderBtn").href = APP_CONFIG.driveFolderLink;
 
     const downloadCountEl = document.getElementById("downloadCount");
@@ -1042,23 +1065,17 @@
       renderCount(0);
     }
 
-    downloadBtn.addEventListener("click", function () {
+    downloadBtn.addEventListener("click", function (event) {
+      event.preventDefault();
       renderCount(currentCount + 1);
-      if (!isConfigured) {
-        return;
+      if (isConfigured) {
+        fetch(scriptUrl + "?action=up&t=" + Date.now(), {
+          keepalive: true
+        }).catch(function () {});
       }
-      fetch(scriptUrl + "?action=up&t=" + Date.now(), {
-        keepalive: true
-      })
-        .then(function (response) {
-          return response.ok ? response.json() : null;
-        })
-        .then(function (data) {
-          if (data && typeof data.count === "number") {
-            renderCount(data.count);
-          }
-        })
-        .catch(function () {});
+      setTimeout(function () {
+        window.location.assign(directApkUrl);
+      }, 150);
     });
 
     const oemPills = document.querySelectorAll(".oem-pill");
