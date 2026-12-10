@@ -732,7 +732,7 @@
         <div class="meta-strip">
           <span id="metaVersion">Version v1.0</span>
           <span>•</span>
-          <span id="metaSize">~4.2 MB</span>
+          <span id="metaSize">5.3 MB</span>
           <span>•</span>
           <span>Android 7.0+ (API 24+)</span>
           <span>•</span>
@@ -815,7 +815,7 @@
             <div class="step-num">1</div>
             <div>
               <h4>Download the APK</h4>
-              <p>Tap <strong>Download APK</strong> above. Once finished, open the file from your browser or Downloads folder and allow <strong>Install unknown apps</strong> if prompted.</p>
+              <p>Tap <strong>Download APK</strong> above. Once finished, open <strong>AutoSkip-v1.0.apk</strong> from your browser or Downloads folder and allow <strong>Install unknown apps</strong> if prompted.</p>
             </div>
           </div>
 
@@ -829,7 +829,7 @@
                   <strong>Standard Warning Dialog:</strong> Tap <strong>More details</strong> on the popup, then tap <strong>Install anyway</strong>.
                 </div>
                 <div class="sub-option-item">
-                  <strong>If Only an "OK" Button Appears (Android 14+):</strong> Open the <strong>Google Play Store</strong>, tap your <strong>Profile icon</strong> (top-right), go to <strong>Play Protect &gt; Settings (gear icon)</strong>, temporarily turn off <strong>Scan apps with Play Protect</strong>, install <strong>AutoSkip.apk</strong>, and turn scanning back on afterward.
+                  <strong>If Only an "OK" Button Appears (Android 14+):</strong> Open the <strong>Google Play Store</strong>, tap your <strong>Profile icon</strong> (top-right), go to <strong>Play Protect &gt; Settings (gear icon)</strong>, temporarily turn off <strong>Scan apps with Play Protect</strong>, install <strong>AutoSkip-v1.0.apk</strong>, and turn scanning back on afterward.
                 </div>
               </div>
             </div>
@@ -895,6 +895,10 @@
         <div class="card">
           <h3>Package Information</h3>
           <ul class="spec-list">
+            <li>
+              <span class="spec-key">APK File Name</span>
+              <span id="specFileName" class="spec-val">AutoSkip-v1.0.apk</span>
+            </li>
             <li>
               <span class="spec-key">Package Name</span>
               <span class="spec-val">com.example.autoskip</span>
@@ -975,9 +979,10 @@
     const APP_CONFIG = {
       version: "v1.0",
       buildNumber: "1",
-      fileSize: "~4.2 MB",
-      driveApkFileLink: "https://drive.google.com/file/d/YOUR_APK_FILE_ID/view?usp=sharing",
-      driveFolderLink: "https://drive.google.com/drive/folders/YOUR_FOLDER_ID?usp=sharing"
+      fileName: "AutoSkip-v1.0.apk",
+      fileSize: "5.3 MB",
+      driveApkFileLink: "https://drive.google.com/file/d/1JNQ523mW7a6iUVL8teQtznMvd-HXJkMc/view?usp=sharing",
+      driveFolderLink: "https://drive.google.com/drive/folders/1ldfPtpkXr9DlqXGqVDAD0MoWKXm6iXma?usp=sharing"
     };
 
     function buildDirectDriveDownloadUrl(shareUrl) {
@@ -996,9 +1001,13 @@
     document.getElementById("downloadBtnText").textContent = "Download APK (" + APP_CONFIG.version + ")";
     document.getElementById("metaVersion").textContent = "Version " + APP_CONFIG.version;
     document.getElementById("metaSize").textContent = APP_CONFIG.fileSize;
+    document.getElementById("specFileName").textContent = APP_CONFIG.fileName;
     document.getElementById("specVersion").textContent = APP_CONFIG.version + " (Build " + APP_CONFIG.buildNumber + ")";
 
-    document.getElementById("downloadApkBtn").href = buildDirectDriveDownloadUrl(APP_CONFIG.driveApkFileLink);
+    const downloadBtn = document.getElementById("downloadApkBtn");
+    downloadBtn.href = buildDirectDriveDownloadUrl(APP_CONFIG.driveApkFileLink);
+    downloadBtn.setAttribute("download", APP_CONFIG.fileName);
+
     document.getElementById("driveFolderBtn").href = APP_CONFIG.driveFolderLink;
 
     let demoCount = 14;
