@@ -708,10 +708,10 @@
   <main class="container">
     <section class="hero">
       <div class="hero-copy">
-        <!-- <div class="release-pill">
+        <div class="release-pill">
           <span class="release-dot"></span>
           <span id="badgeText">v1.0 • Signed Release APK</span>
-        </div> -->
+        </div>
         <h1>Skip YouTube Ads &amp; Prompts Automatically</h1>
         <p class="hero-text">
           A lightweight Android background service that taps Skip Ad, closes survey pop-ups, and keeps long playlists running without you touching the screen.
@@ -728,7 +728,7 @@
         </div>
 
         <div class="hero-meta">
-          <span class="meta-downloads"><strong id="downloadCount">0</strong> Downloads</span>
+          <span class="meta-downloads"><strong id="downloadCount">...</strong> Downloads</span>
           <span>•</span>
           <span id="metaSize">5.3 MB</span>
           <span>•</span>
@@ -987,8 +987,7 @@
       fileSize: "5.3 MB",
       driveApkFileLink: "https://drive.google.com/file/d/1JNQ523mW7a6iUVL8teQtznMvd-HXJkMc/view?usp=sharing",
       driveFolderLink: "https://drive.google.com/drive/folders/1ldfPtpkXr9DlqXGqVDAD0MoWKXm6iXma?usp=sharing",
-      counterNamespace: "autoskip-android-release",
-      counterKey: "apk-downloads"
+      counterScriptUrl: "https://script.google.com/macros/s/AKfycbwqQq5me_r9BNdErxAJIhGDojj2D_4IOv3qOvOSa3-deahpIWLVJl8M-yFsLlj5Ve-yOg/exec"
     };
 
     function buildDirectDriveDownloadUrl(shareUrl) {
@@ -1016,38 +1015,40 @@
     document.getElementById("driveFolderBtn").href = APP_CONFIG.driveFolderLink;
 
     const downloadCountEl = document.getElementById("downloadCount");
-    const counterBaseUrl = "https://api.counterapi.dev/v1/" + APP_CONFIG.counterNamespace + "/" + APP_CONFIG.counterKey;
-    const localCacheKey = "autoskip_click_count_cache";
-    let currentCount = parseInt(localStorage.getItem(localCacheKey) || "0", 10);
+    const scriptUrl = APP_CONFIG.counterScriptUrl.trim();
+    const isConfigured = scriptUrl.length > 0 && !scriptUrl.includes("YOUR_SCRIPT_ID");
+    let currentCount = 0;
 
     function renderCount(value) {
-      currentCount = value;
-      downloadCountEl.textContent = Number(value).toLocaleString();
-      localStorage.setItem(localCacheKey, String(value));
+      currentCount = typeof value === "number" && value >= 0 ? value : 0;
+      downloadCountEl.textContent = currentCount.toLocaleString();
     }
 
-    renderCount(currentCount);
-
-    fetch(counterBaseUrl + "/", { cache: "no-store" })
-      .then(function (response) {
-        if (!response.ok) {
-          throw new Error("Counter unavailable");
-        }
-        return response.json();
-      })
-      .then(function (data) {
-        if (typeof data.count === "number") {
-          renderCount(data.count);
-        }
-      })
-      .catch(function () {});
+    if (isConfigured) {
+      fetch(scriptUrl + "?action=get&t=" + Date.now())
+        .then(function (response) {
+          if (!response.ok) {
+            throw new Error("Counter fetch failed");
+          }
+          return response.json();
+        })
+        .then(function (data) {
+          renderCount(data && typeof data.count === "number" ? data.count : 0);
+        })
+        .catch(function () {
+          renderCount(0);
+        });
+    } else {
+      renderCount(0);
+    }
 
     downloadBtn.addEventListener("click", function () {
       renderCount(currentCount + 1);
-      fetch(counterBaseUrl + "/up", {
-        method: "GET",
-        keepalive: true,
-        cache: "no-store"
+      if (!isConfigured) {
+        return;
+      }
+      fetch(scriptUrl + "?action=up&t=" + Date.now(), {
+        keepalive: true
       })
         .then(function (response) {
           return response.ok ? response.json() : null;
